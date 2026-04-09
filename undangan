@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:#f8f5f2;
+  text-align:center;
+}
+
+.hero {
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486') center/cover;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+h1 {
+  font-family:'Playfair Display';
+  font-size:40px;
+}
+
+.section {
+  padding:50px 20px;
+}
+
+.btn {
+  background:#c8a97e;
+  color:white;
+  padding:10px 20px;
+  text-decoration:none;
+  border-radius:5px;
+}
+
+.gallery img {
+  width:100%;
+  max-width:300px;
+  margin:10px;
+  border-radius:10px;
+}
+
+.countdown {
+  font-size:20px;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h2>Undangan Pernikahan</h2>
+  <h1>Andi & Siti</h1>
+  <p>12 Desember 2026</p>
+  <a href="#detail" class="btn">Buka Undangan</a>
+</div>
+
+<!-- DETAIL -->
+<div class="section" id="detail">
+  <h2>Detail Acara</h2>
+  <p>Akad: 09.00 WIB</p>
+  <p>Resepsi: 11.00 WIB</p>
+  <p>Lokasi: Gedung Serbaguna</p>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="section">
+  <h2>Menuju Hari Bahagia</h2>
+  <div class="countdown" id="countdown"></div>
+</div>
+
+<!-- GALLERY -->
+<div class="section gallery">
+  <h2>Gallery</h2>
+  <img src="https://images.unsplash.com/photo-1519741497674-611481863552">
+  <img src="https://images.unsplash.com/photo-1520857014576-2c4f4c972b57">
+</div>
+
+<!-- MAP -->
+<div class="section">
+  <h2>Lokasi</h2>
+  <iframe 
+    src="https://maps.google.com/maps?q=jakarta&t=&z=13&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="300" style="border:0;">
+  </iframe>
+</div>
+
+<!-- RSVP -->
+<div class="section">
+  <h2>Konfirmasi Kehadiran</h2>
+  <a class="btn" href="https://wa.me/6281234567890">Kirim RSVP</a>
+</div>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// COUNTDOWN
+var countDate = new Date("Dec 12, 2026 09:00:00").getTime();
+
+var x = setInterval(function() {
+  var now = new Date().getTime();
+  var distance = countDate - now;
+
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+  var minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+
+  document.getElementById("countdown").innerHTML =
+    days + " Hari " + hours + " Jam " + minutes + " Menit ";
+
+}, 1000);
+</script>
+
+</body>
+</html>
